@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+position:relative;
+}
+
+h1,h2{
+font-weight:600;
+letter-spacing:1px;
+}
+
+.hidden{
+display:none;
+}
+
+button{
+padding:14px 30px;
+border:none;
+border-radius:40px;
+background:white;
+color:black;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#intro{
+background:linear-gradient(to bottom,#000,#111);
+text-align:center;
+}
+
+.gift-box{
+width:170px;
+height:170px;
+background:#ff4d6d;
+position:relative;
+border-radius:15px;
+cursor:pointer;
+animation:float 2s infinite ease-in-out;
+box-shadow:0 0 30px rgba(255,77,109,0.5);
+}
+
+.gift-box::before{
+content:'';
+position:absolute;
+width:30px;
+height:170px;
+background:white;
+left:50%;
+transform:translateX(-50%);
+}
+
+.gift-box::after{
+content:'';
+position:absolute;
+height:30px;
+width:170px;
+background:white;
+top:50%;
+transform:translateY(-50%);
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0px);}
+}
+
+.music-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+width:100%;
+max-width:1100px;
+margin-top:40px;
+}
+
+.song-card{
+background:#111;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 20px rgba(255,255,255,0.08);
+transition:0.4s;
+}
+
+.song-card:hover{
+transform:translateY(-8px);
+}
+
+.song-card img{
+width:100%;
+height:350px;
+object-fit:cover;
+}
+
+.song-info{
+padding:18px;
+}
+
+.song-info h3{
+margin-bottom:8px;
+}
+
+audio{
+width:100%;
+margin-top:10px;
+}
+
+.photos-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+width:100%;
+max-width:1100px;
+margin-top:40px;
+}
+
+.photos-grid img{
+width:100%;
+height:380px;
+object-fit:cover;
+border-radius:20px;
+transition:0.4s;
+}
+
+.photos-grid img:hover{
+transform:scale(1.03);
+}
+
+.letter{
+max-width:700px;
+background:#111;
+padding:35px;
+border-radius:25px;
+line-height:1.9;
+font-size:18px;
+box-shadow:0 0 25px rgba(255,255,255,0.08);
+}
+
+.letter img{
+width:100%;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.petals{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+top:0;
+left:0;
+overflow:hidden;
+z-index:999;
+}
+
+.petal{
+position:absolute;
+top:-20px;
+font-size:20px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+#easterEgg{
+position:fixed;
+bottom:20px;
+right:20px;
+font-size:14px;
+opacity:0;
+transition:0.4s;
+cursor:pointer;
+}
+
+#easterEgg.show{
+opacity:1;
+}
+
+#ending{
+background:black;
+text-align:center;
+}
+
+#ending h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+#ending p{
+font-size:20px;
+opacity:0.8;
+}
+
+</style>
+</head>
+<body>
+
+<div class="petals"></div>
+
+<section id="intro">
+
+<h1 style="margin-bottom:20px;font-size:48px;">For You ❤️</h1>
+
+<p style="margin-bottom:40px;opacity:0.7;">
+Open the box :)
+</p>
+
+<div class="gift-box" onclick="openGift()"></div>
+
+</section>
+
+<section id="musicSection" class="hidden">
+
+<h1>Our Songs 🎵</h1>
+
+<div class="music-grid">
+
+<div class="song-card">
+<img src="photo1.jpg">
+<div class="song-info">
+<h3>Song One</h3>
+<p>our vibe ❤️</p>
+<audio controls>
+<source src="song1.mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+
+<div class="song-card">
+<img src="photo2.jpg">
+<div class="song-info">
+<h3>Song Two</h3>
+<p>late night memories 🌙</p>
+<audio controls>
+<source src="song2.mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+
+<div class="song-card">
+<img src="photo3.jpg">
+<div class="song-info">
+<h3>Song Three</h3>
+<p>you & me forever ✨</p>
+<audio controls>
+<source src="song3.mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="photosSection">
+
+<h1>Photos 📸</h1>
+
+<div class="photos-grid">
+
+<img src="gallery1.jpg">
+<img src="gallery2.jpg">
+<img src="gallery3.jpg">
+<img src="gallery4.jpg">
+
+</div>
+
+</section>
+
+<section id="letterSection">
+
+<h1 style="margin-bottom:40px;">A Letter For You 💌</h1>
+
+<div class="letter">
+
+<img src="holdinghands.jpg">
+
+<p>
+I don’t even know where to begin honestly.
+But thank you.
+For every laugh, every moment, every memory.
+For staying.
+For existing in my life.
+You made ordinary moments feel magical.
+And no matter what happens,
+a part of me will always belong to you.
+</p>
+
+<br>
+
+<p>
+I hope whenever you see this,
+you smile the same way I do when I think of you ❤️
+</p>
+
+</div>
+
+</section>
+
+<section id="ending">
+
+<h1>Thank You For Staying ❤️</h1>
+
+<p>
+No matter where life goes,<br>
+you’ll always be special to me.
+</p>
+
+</section>
+
+<div id="easterEgg">❤️</div>
+
+<script>
+
+function openGift(){
+
+document.getElementById('musicSection').classList.remove('hidden');
+
+window.scrollTo({
+top:window.innerHeight,
+behavior:'smooth'
+});
+
+confetti({
+particleCount:250,
+spread:120,
+origin:{y:0.6}
+});
+
+}
+
+function createPetals(){
+
+const petals=document.querySelector('.petals');
+
+for(let i=0;i<30;i++){
+
+const petal=document.createElement('div');
+
+petal.classList.add('petal');
+
+petal.innerHTML='🌸';
+
+petal.style.left=Math.random()*100+'vw';
+
+petal.style.animationDuration=
+Math.random()*5+5+'s';
+
+petal.style.fontSize=
+Math.random()*20+15+'px';
+
+petals.appendChild(petal);
+
+}
+
+}
+
+createPetals();
+
+let clickCount=0;
+
+document.body.addEventListener('click',()=>{
+
+clickCount++;
+
+if(clickCount===7){
+
+const egg=document.getElementById('easterEgg');
+
+egg.classList.add('show');
+
+egg.innerHTML='I love you ❤️';
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
